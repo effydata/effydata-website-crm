@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Effydata — Gestion Entreprise & Digital Marketing CRM/ERP</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.9.0/dist/tabler-icons.min.css">
+  <style>
+    :root {
+      --navy: #0D1B3E;
+      --electric: #1B6EF3;
+      --electric-dim: #1455c4;
+      --badge-bg: rgba(27,110,243,0.10);
+      --badge-text: #1455c4;
+      --glass-border: rgba(27,110,243,0.22);
+      --text-muted: #6b7a99;
+      --divider: rgba(13,27,62,0.10);
+      --card-bg: #ffffff;
+      --surface: #f5f7fa;
+      --text-primary: #0D1B3E;
+      --text-secondary: #4b5a7a;
+      --border: rgba(13,27,62,0.12);
+      --tag-green: #1D9E75; --tag-green-bg: #E1F5EE;
+      --tag-amber: #BA7517; --tag-amber-bg: #FAEEDA;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+      color: var(--text-primary);
+      background: #f0f2f7;
+      min-height: 100vh;
+    }
+
+    .page { max-width: 900px; margin: 0 auto; background: #fff; box-shadow: 0 0 40px rgba(13,27,62,0.10); }
+
+    /* HERO */
+    .hero {
+      background: var(--navy);
+      padding: 64px 48px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -70px; right: -70px;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      border: 52px solid rgba(27,110,243,0.13);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -50px; left: 140px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      border: 32px solid rgba(27,110,243,0.09);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(27,110,243,0.18);
+      border: 0.5px solid rgba(27,110,243,0.35);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #7ab3ff;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.16;
+      max-width: 540px;
+      margin-bottom: 18px;
+    }
+    .hero h1 span { color: #1B6EF3; }
+    .hero-sub {
+      font-size: 16px;
+      color: #8fa7d4;
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+    .btn-primary {
+      background: #1B6EF3; color: #fff;
+      border: none; border-radius: var(--radius-md);
+      padding: 12px 26px; font-size: 14px; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--electric-dim); }
+
+    .btn-secondary {
+      background: transparent; color: #8fa7d4;
+      border: 0.5px solid rgba(143,167,212,0.4);
+      border-radius: var(--radius-md);
+      padding: 12px 26px; font-size: 14px; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; transition: color 0.15s, border-color 0.15s;
+    }
+    .btn-secondary:hover { color: #fff; border-color: rgba(255,255,255,0.45); }
+
+    .btn-contact {
+      background: transparent; color: #8fa7d4;
+      border: 0.5px solid rgba(27,110,243,0.45);
+      border-radius: var(--radius-md);
+      padding: 12px 26px; font-size: 14px; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .btn-contact:hover { color: #fff; border-color: #1B6EF3; background: rgba(27,110,243,0.14); }
+
+    /* STATS */
+    .stats-strip {
+      background: #1B6EF3;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+    }
+    .stat-item {
+      padding: 24px 16px;
+      border-right: 0.5px solid rgba(255,255,255,0.18);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-size: 28px; font-weight: 600; color: #fff; line-height: 1.1; }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,0.72); margin-top: 5px; }
+
+    /* SECTIONS */
+    .section { padding: 56px 48px; }
+    .section-alt { background: var(--surface); }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 0.5px solid var(--glass-border);
+      border-radius: 20px;
+      font-size: 11px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      padding: 4px 12px; margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 28px; font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px; line-height: 1.22;
+    }
+    .section-sub {
+      font-size: 15px; color: var(--text-secondary);
+      line-height: 1.68; max-width: 580px; margin-bottom: 36px;
+    }
+
+    /* FEATURE GRID */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .feat-card {
+      background: var(--card-bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      position: relative;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .feat-card:hover {
+      border-color: rgba(27,110,243,0.35);
+      box-shadow: 0 2px 12px rgba(27,110,243,0.08);
+    }
+    .feat-icon {
+      width: 42px; height: 42px;
+      background: var(--badge-bg);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px; color: #1B6EF3; font-size: 20px;
+    }
+    .feat-card h3 { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+    .feat-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.62; }
+    .feat-badge {
+      position: absolute; top: 14px; right: 14px;
+      font-size: 10px; font-weight: 600; padding: 3px 8px;
+      border-radius: 10px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .badge-green { background: var(--tag-green-bg); color: var(--tag-green); }
+    .badge-amber { background: var(--tag-amber-bg); color: var(--tag-amber); }
+
+    /* PIPELINE */
+    .pipeline-wrap {
+      display: flex; overflow-x: auto;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      margin-bottom: 24px;
+    }
+    .pipe-stage {
+      flex: 1; min-width: 130px; padding: 18px 14px;
+      border-right: 0.5px solid var(--border);
+    }
+    .pipe-stage:last-child { border-right: none; }
+    .pipe-stage-label {
+      font-size: 10px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-muted); margin-bottom: 12px;
+    }
+    .pipe-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 6px; padding: 10px; margin-bottom: 8px;
+    }
+    .pipe-card-name { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+    .pipe-card-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+    .pipe-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: middle; }
+    .dot-green { background: var(--tag-green); }
+    .dot-amber { background: #EF9F27; }
+    .dot-blue { background: #1B6EF3; }
+
+    /* TWO COL */
+    .two-col {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 44px; align-items: start;
+    }
+    .module-list { display: flex; flex-direction: column; gap: 12px; }
+    .module-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 16px; background: var(--card-bg);
+      border: 0.5px solid var(--border); border-radius: var(--radius-lg);
+    }
+    .module-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--badge-bg); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: #1B6EF3; font-size: 18px;
+    }
+    .module-body h4 { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+    .module-body p { font-size: 12px; color: var(--text-secondary); line-height: 1.58; }
+
+    /* RBAC TABLE */
+    .roles-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .roles-table th {
+      text-align: left; padding: 10px 12px;
+      font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.07em; color: var(--text-muted);
+      border-bottom: 0.5px solid var(--divider);
+    }
+    .roles-table td { padding: 10px 12px; border-bottom: 0.5px solid var(--divider); color: var(--text-primary); }
+    .roles-table tr:last-child td { border-bottom: none; }
+    .check { color: #1D9E75; }
+    .dash { color: #c0c8d8; }
+
+    /* INTEGRATIONS */
+    .integrations-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .integ-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card-bg); border: 0.5px solid var(--border);
+      border-radius: 24px; padding: 8px 14px;
+      font-size: 13px; color: var(--text-primary);
+    }
+    .integ-pill i { color: #1B6EF3; font-size: 16px; }
+    .integ-status { font-size: 10px; padding: 2px 7px; border-radius: 10px; font-weight: 600; }
+    .live { background: var(--tag-green-bg); color: var(--tag-green); }
+    .soon { background: var(--tag-amber-bg); color: var(--tag-amber); }
+
+    /* PRICING */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .price-card {
+      background: var(--card-bg); border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg); padding: 26px 22px; position: relative;
+    }
+    .price-card.featured { border: 2px solid #1B6EF3; }
+    .price-popular {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: #1B6EF3; color: #fff;
+      font-size: 11px; font-weight: 600; padding: 4px 14px;
+      border-radius: 20px; white-space: nowrap;
+    }
+    .price-name { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.07em; }
+    .price-amount { font-size: 34px; font-weight: 700; color: var(--text-primary); line-height: 1; margin-bottom: 5px; }
+    .price-amount span { font-size: 16px; font-weight: 400; color: var(--text-muted); }
+    .price-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 18px; }
+    .price-divider { border: none; border-top: 0.5px solid var(--divider); margin: 16px 0; }
+    .price-feat { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 10px; font-size: 13px; color: var(--text-primary); line-height: 1.45; }
+    .price-feat i { color: #1B6EF3; font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+    /* CTA FOOTER */
+    .cta-footer {
+      background: var(--navy); padding: 56px 48px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-footer::before {
+      content: ''; position: absolute;
+      left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 540px; height: 320px; border-radius: 50%;
+      border: 64px solid rgba(27,110,243,0.08); pointer-events: none;
+    }
+    .cta-footer h2 { font-size: 30px; font-weight: 600; color: #fff; margin-bottom: 12px; }
+    .cta-footer p { font-size: 15px; color: #8fa7d4; margin-bottom: 30px; }
+    .cta-footer-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-contact-footer {
+      background: transparent; color: #8fa7d4;
+      border: 0.5px solid rgba(27,110,243,0.5);
+      border-radius: var(--radius-md); padding: 12px 26px;
+      font-size: 14px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .btn-contact-footer:hover { color: #fff; border-color: #1B6EF3; background: rgba(27,110,243,0.16); }
+
+    /* FOOTER BAR */
+    .footer-bar {
+      background: #060e22; padding: 20px 48px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bar-brand { font-size: 14px; font-weight: 600; color: #fff; letter-spacing: 0.03em; }
+    .footer-bar-links { display: flex; gap: 20px; }
+    .footer-bar-links a { font-size: 12px; color: #8fa7d4; text-decoration: none; }
+    .footer-bar-links a:hover { color: #fff; }
+
+    @media (max-width: 680px) {
+      .hero { padding: 44px 24px 40px; }
+      .hero h1 { font-size: 28px; }
+      .section { padding: 40px 24px; }
+      .stats-strip { grid-template-columns: repeat(2,1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .cta-footer { padding: 44px 24px; }
+      .footer-bar { padding: 18px 24px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">
+      <i class="ti ti-building-store"></i>
+      Effydata · Gestion Entreprise &amp; Digital Marketing
+    </div>
+    <h1>Tout gérer,<br><span>de la prospection</span><br>à la facture payée.</h1>
+    <p class="hero-sub">CRM + ERP intégré pour PME — capture de leads, gestion de cas, e-signature, facturation, voix &amp; WhatsApp, le tout dans un seul espace de travail sécurisé.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="https://www.effydata.com/#contact">
+        <i class="ti ti-player-play"></i> Voir la démo
+      </a>
+      <a class="btn-secondary" href="https://www.effydata.com/#pricing">
+        <i class="ti ti-currency-euro"></i> Voir les tarifs
+      </a>
+      <a class="btn-contact" href="https://www.effydata.com/#contact">
+        <i class="ti ti-mail"></i> Nous contacter
+        <i class="ti ti-external-link" style="font-size:13px;opacity:0.7;"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Données en Europe (RGPD)</div></div>
+    <div class="stat-item"><div class="stat-num">−4h</div><div class="stat-label">Par dossier grâce à l'IA</div></div>
+    <div class="stat-item"><div class="stat-num">7+</div><div class="stat-label">Canaux de capture de leads</div></div>
+    <div class="stat-item"><div class="stat-num">PAdES</div><div class="stat-label">E-signature certifiée eIDAS</div></div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="section">
+    <div class="section-tag">Fonctionnalités clés</div>
+    <div class="section-title">Un seul outil. Toute l'entreprise.</div>
+    <p class="section-sub">Fini l'empilement de SaaS. Capture, gestion, signature, facturation, communication — centralisés et connectés.</p>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-filter"></i></div>
+        <span class="feat-badge badge-green">Live</span>
+        <h3>Capture de leads multi-canal</h3>
+        <p>Facebook, Instagram, TikTok, Google Ads, formulaire web, WhatsApp — tous dans une file unique. Attribution complète de la campagne.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-layout-kanban"></i></div>
+        <span class="feat-badge badge-green">Live</span>
+        <h3>Pipelines &amp; gestion de dossiers</h3>
+        <p>Plusieurs pipelines configurables par métier. Étapes, checklist de documents, jalons de paiement, journal d'activité immuable.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-file-certificate"></i></div>
+        <span class="feat-badge badge-green">Live</span>
+        <h3>E-signature IA + PAdES-B-T</h3>
+        <p>L'IA remplit le contrat depuis les données du dossier. Signature légale PAdES horodatée TSA, reconnue eIDAS. Sans DocuSign.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-receipt"></i></div>
+        <span class="feat-badge badge-green">Live</span>
+        <h3>Facturation &amp; comptabilité</h3>
+        <p>Devis, factures, jalons de paiement. Synchronisation bidirectionnelle QuickBooks. Liens de paiement Stripe inclus.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-messages"></i></div>
+        <span class="feat-badge badge-green">Live</span>
+        <h3>Communication unifiée</h3>
+        <p>Email, appels WebRTC (Telnyx/Twilio), chat website, WhatsApp Business — tout loggé automatiquement sur le dossier.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-speakerphone"></i></div>
+        <span class="feat-badge badge-amber">Roadmap</span>
+        <h3>Marketing automation</h3>
+        <p>Séquences drip, segmentation d'audience, campagnes SMS/WhatsApp, A/B testing. Capture de leads active dès aujourd'hui.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-users"></i></div>
+        <span class="feat-badge badge-green">Live</span>
+        <h3>RBAC &amp; gestion d'équipe</h3>
+        <p>Rôles granulaires par ressource (leads, dossiers, documents, facturation). Rôles personnalisés. Isolation par espace de travail.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-shield-lock"></i></div>
+        <span class="feat-badge badge-green">Live</span>
+        <h3>Sécurité &amp; conformité RGPD</h3>
+        <p>Isolation Row-Level Security (RLS) par tenant. Tokens chiffrés (Vault). TLS partout. Export données 1 clic. SOC 2 en cours.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIPELINE -->
+  <div class="section section-alt">
+    <div class="section-tag">Pipeline CRM</div>
+    <div class="section-title">Vue kanban de toute la firme en temps réel</div>
+    <p class="section-sub">Chaque dossier à sa place. Chaque action loggée avec timestamp et auteur.</p>
+    <div class="pipeline-wrap">
+      <div class="pipe-stage">
+        <div class="pipe-stage-label">Leads entrants</div>
+        <div class="pipe-card"><div class="pipe-card-name"><span class="pipe-dot dot-blue"></span>Sophie M.</div><div class="pipe-card-sub">Facebook Ads · il y a 2h</div></div>
+        <div class="pipe-card"><div class="pipe-card-name"><span class="pipe-dot dot-blue"></span>Karim B.</div><div class="pipe-card-sub">Formulaire web · il y a 5h</div></div>
+      </div>
+      <div class="pipe-stage">
+        <div class="pipe-stage-label">Consultation</div>
+        <div class="pipe-card"><div class="pipe-card-name"><span class="pipe-dot dot-amber"></span>Anh T.</div><div class="pipe-card-sub">RDV demain 14h</div></div>
+      </div>
+      <div class="pipe-stage">
+        <div class="pipe-stage-label">Retainer signé</div>
+        <div class="pipe-card"><div class="pipe-card-name"><span class="pipe-dot dot-green"></span>Liu W.</div><div class="pipe-card-sub">Signé hier · €2 400</div></div>
+        <div class="pipe-card"><div class="pipe-card-name"><span class="pipe-dot dot-green"></span>Elena R.</div><div class="pipe-card-sub">Signé lundi · €1 800</div></div>
+      </div>
+      <div class="pipe-stage">
+        <div class="pipe-stage-label">Documents</div>
+        <div class="pipe-card"><div class="pipe-card-name"><span class="pipe-dot dot-amber"></span>Marc D.</div><div class="pipe-card-sub">3 documents en attente</div></div>
+      </div>
+      <div class="pipe-stage">
+        <div class="pipe-stage-label">Soumis</div>
+        <div class="pipe-card"><div class="pipe-card-name"><span class="pipe-dot dot-green"></span>Fatima O.</div><div class="pipe-card-sub">Dossier EE-00089</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TWO COL -->
+  <div class="section">
+    <div class="two-col">
+      <div>
+        <div class="section-tag">Gestion contacts &amp; dossiers</div>
+        <div class="section-title">La source de vérité unique</div>
+        <p class="section-sub">Modifiez le numéro d'un client — mis à jour sur le dossier, la facture, et le contrat automatiquement.</p>
+        <div class="module-list">
+          <div class="module-item">
+            <div class="module-icon"><i class="ti ti-user-circle"></i></div>
+            <div class="module-body"><h4>Contacts multi-rôles</h4><p>Un contact peut être demandeur principal sur un dossier et dépendant sur un autre. Relations familiales supportées.</p></div>
+          </div>
+          <div class="module-item">
+            <div class="module-icon"><i class="ti ti-adjustments"></i></div>
+            <div class="module-body"><h4>Champs personnalisés par tenant</h4><p>Chaque entreprise définit ses propres champs (code APE, source de référence, segment marché). Sans développement.</p></div>
+          </div>
+          <div class="module-item">
+            <div class="module-icon"><i class="ti ti-mail-forward"></i></div>
+            <div class="module-body"><h4>Sync messagerie Microsoft 365</h4><p>Emails entrants et sortants auto-threadés sur la fiche contact. Zéro copier-coller.</p></div>
+          </div>
+          <div class="module-item">
+            <div class="module-icon"><i class="ti ti-timeline"></i></div>
+            <div class="module-body"><h4>Journal d'activité immuable</h4><p>Chaque action (document, paiement, note, signature) loggée avec auteur et horodatage. Non modifiable.</p></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-tag">RBAC &amp; sécurité</div>
+        <div class="section-title">Qui voit quoi, décidé par vous</div>
+        <p class="section-sub">Cinq rôles par défaut, rôles personnalisés illimités. Permissions granulaires par ressource.</p>
+        <div style="background:#fff;border:0.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;">
+          <table class="roles-table">
+            <thead><tr><th>Permission</th><th>Admin</th><th>Manager</th><th>Agent</th><th>Comptable</th></tr></thead>
+            <tbody>
+              <tr><td>Voir les leads</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td></tr>
+              <tr><td>Modifier valeur dossier</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td></tr>
+              <tr><td>Supprimer un contact</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+              <tr><td>Accéder aux factures</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td><td class="check">✓</td></tr>
+              <tr><td>Configurer les pipelines</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTEGRATIONS -->
+  <div class="section section-alt">
+    <div class="section-tag">Intégrations</div>
+    <div class="section-title">Connecté à votre écosystème</div>
+    <p class="section-sub">Toutes les intégrations fonctionnent par OAuth par tenant — chaque client garde ses propres credentials.</p>
+    <div class="integrations-grid">
+      <div class="integ-pill"><i class="ti ti-brand-facebook"></i> Meta Lead Ads <span class="integ-status live">Live</span></div>
+      <div class="integ-pill"><i class="ti ti-brand-tiktok"></i> TikTok Ads <span class="integ-status live">Live</span></div>
+      <div class="integ-pill"><i class="ti ti-brand-google"></i> Google Ads <span class="integ-status live">Live</span></div>
+      <div class="integ-pill"><i class="ti ti-brand-whatsapp"></i> WhatsApp Business <span class="integ-status live">Live</span></div>
+      <div class="integ-pill"><i class="ti ti-brand-windows"></i> Microsoft 365 <span class="integ-status live">Live</span></div>
+      <div class="integ-pill"><i class="ti ti-currency-dollar"></i> QuickBooks <span class="integ-status live">Live</span></div>
+      <div class="integ-pill"><i class="ti ti-brand-stripe"></i> Stripe <span class="integ-status live">Live</span></div>
+      <div class="integ-pill"><i class="ti ti-phone"></i> Telnyx / Twilio <span class="integ-status live">Live</span></div>
+      <div class="integ-pill"><i class="ti ti-mail"></i> SendGrid <span class="integ-status live">Live</span></div>
+      <div class="integ-pill"><i class="ti ti-messages"></i> Chatwoot <span class="integ-status live">Live</span></div>
+      <div class="integ-pill"><i class="ti ti-brand-xero"></i> Xero <span class="integ-status soon">Roadmap</span></div>
+      <div class="integ-pill"><i class="ti ti-device-mobile"></i> App iOS / Android <span class="integ-status soon">Roadmap</span></div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="section">
+    <div class="section-tag">Tarifs</div>
+    <div class="section-title">Simple, transparent, par espace de travail</div>
+    <p class="section-sub">Facturation annuelle. Essai 7 jours sans carte bancaire. Migration depuis votre CRM actuel disponible.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name">Starter</div>
+        <div class="price-amount">€99<span>/mois</span></div>
+        <div class="price-desc">Jusqu'à 3 utilisateurs</div>
+        <hr class="price-divider">
+        <div class="price-feat"><i class="ti ti-check"></i> Dossiers, contacts, documents</div>
+        <div class="price-feat"><i class="ti ti-check"></i> E-signature PAdES</div>
+        <div class="price-feat"><i class="ti ti-check"></i> Facturation &amp; jalons</div>
+        <div class="price-feat"><i class="ti ti-check"></i> 1 numéro de téléphone</div>
+        <div class="price-feat"><i class="ti ti-check"></i> 1 000 emails/mois</div>
+      </div>
+      <div class="price-card featured">
+        <div class="price-popular">Le plus populaire</div>
+        <div class="price-name">Growth</div>
+        <div class="price-amount">€199<span>/mois</span></div>
+        <div class="price-desc">Jusqu'à 10 utilisateurs</div>
+        <hr class="price-divider">
+        <div class="price-feat"><i class="ti ti-check"></i> Tout Starter</div>
+        <div class="price-feat"><i class="ti ti-check"></i> IA form-fill inclus</div>
+        <div class="price-feat"><i class="ti ti-check"></i> Appels voix WebRTC</div>
+        <div class="price-feat"><i class="ti ti-check"></i> Chat website + QuickBooks</div>
+        <div class="price-feat"><i class="ti ti-check"></i> 10 000 emails/mois</div>
+        <div class="price-feat"><i class="ti ti-check"></i> Support prioritaire</div>
+      </div>
+      <div class="price-card">
+        <div class="price-name">Firm</div>
+        <div class="price-amount">€399<span>/mois</span></div>
+        <div class="price-desc">Utilisateurs illimités</div>
+        <hr class="price-divider">
+        <div class="price-feat"><i class="ti ti-check"></i> Tout Growth</div>
+        <div class="price-feat"><i class="ti ti-check"></i> WhatsApp &amp; SMS inbox</div>
+        <div class="price-feat"><i class="ti ti-check"></i> Module marketing (roadmap)</div>
+        <div class="price-feat"><i class="ti ti-check"></i> Domaine email personnalisé</div>
+        <div class="price-feat"><i class="ti ti-check"></i> 50 000 emails/mois</div>
+        <div class="price-feat"><i class="ti ti-check"></i> Customer success dédié</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA FOOTER -->
+  <div class="cta-footer">
+    <h2>Prêt à centraliser votre activité ?</h2>
+    <p>7 jours d'essai gratuit · Onboarding inclus · Données hébergées en Europe</p>
+    <div class="cta-footer-btns">
+      <a class="btn-primary" href="https://www.effydata.com/#contact">
+        <i class="ti ti-rocket"></i> Démarrer l'essai gratuit
+      </a>
+      <a class="btn-contact-footer" href="https://www.effydata.com/#contact">
+        <i class="ti ti-mail"></i> Contacter Effydata
+        <i class="ti ti-external-link" style="font-size:13px;opacity:0.7;"></i>
+      </a>
+      <a class="btn-secondary" href="https://www.effydata.com/#contact">
+        <i class="ti ti-shield-check"></i> Sécurité &amp; RGPD
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER BAR -->
+  <div class="footer-bar">
+    <span class="footer-bar-brand">effydata</span>
+    <div class="footer-bar-links">
+      <a href="https://www.effydata.com">Accueil</a>
+      <a href="https://www.effydata.com/#contact">Contact</a>
+      <a href="https://www.effydata.com/confidentialite.html">Confidentialité</a>
+      <a href="https://www.effydata.com/mentions_legales.html">Mentions légales</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
