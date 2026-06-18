@@ -31,16 +31,27 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
       color: var(--text-primary);
-      
-      min-height: 100vh;
+      margin: 0;
+      padding: 0;
     }
 
-    .page { width: 100%; background: #fff; }
+    .page { width: 100%; }
+
+    .inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-left: 48px;
+      padding-right: 48px;
+    }
+
+    @media (max-width: 680px) {
+      .inner { padding-left: 20px; padding-right: 20px; }
+    }
 
     /* HERO */
     .hero {
       background: var(--navy);
-      padding: 64px 48px 60px;
+      padding: 64px 0 60px;
       position: relative;
       overflow: hidden;
     }
@@ -125,9 +136,16 @@
     /* STATS */
     .stats-strip {
       background: #1B6EF3;
+      display: flex;
+      justify-content: center;
+    }
+    .stats-inner {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       text-align: center;
+      width: 100%;
+      max-width: 1100px;
+      padding: 0 48px;
     }
     .stat-item {
       padding: 24px 16px;
@@ -138,7 +156,7 @@
     .stat-label { font-size: 12px; color: rgba(255,255,255,0.72); margin-top: 5px; }
 
     /* SECTIONS */
-    .section { padding: 56px 48px; }
+    .section { padding: 56px 0; }
     .section-alt { background: var(--surface); }
 
     .section-tag {
@@ -295,7 +313,7 @@
 
     /* CTA FOOTER */
     .cta-footer {
-      background: var(--navy); padding: 56px 48px;
+      background: var(--navy); padding: 56px 0;
       text-align: center; position: relative; overflow: hidden;
     }
     .cta-footer::before {
@@ -319,7 +337,7 @@
 
     /* FOOTER BAR */
     .footer-bar {
-      background: #060e22; padding: 20px 48px;
+      background: #060e22; padding: 20px 0;
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     }
     .footer-bar-brand { font-size: 14px; font-weight: 600; color: #fff; letter-spacing: 0.03em; }
@@ -328,14 +346,11 @@
     .footer-bar-links a:hover { color: #fff; }
 
     @media (max-width: 680px) {
-      .hero { padding: 44px 24px 40px; }
+      .inner { padding-left: 20px; padding-right: 20px; }
       .hero h1 { font-size: 28px; }
-      .section { padding: 40px 24px; }
       .stats-strip { grid-template-columns: repeat(2,1fr); }
       .two-col { grid-template-columns: 1fr; }
       .pricing-grid { grid-template-columns: 1fr; }
-      .cta-footer { padding: 44px 24px; }
-      .footer-bar { padding: 18px 24px; }
     }
   </style>
 </head>
@@ -344,6 +359,7 @@
 
   <!-- HERO -->
   <div class="hero">
+   <div class="inner">
     <div class="hero-eyebrow">
       <i class="ti ti-building-store"></i>
       Effydata · Gestion Entreprise &amp; Digital Marketing
@@ -362,18 +378,19 @@
         <i class="ti ti-external-link" style="font-size:13px;opacity:0.7;"></i>
       </a>
     </div>
+   </div>
   </div>
 
   <!-- STATS -->
-  <div class="stats-strip">
+  <div class="stats-strip"><div class="stats-inner">
     <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Données en Europe (RGPD)</div></div>
     <div class="stat-item"><div class="stat-num">−4h</div><div class="stat-label">Par dossier grâce à l'IA</div></div>
     <div class="stat-item"><div class="stat-num">7+</div><div class="stat-label">Canaux de capture de leads</div></div>
     <div class="stat-item"><div class="stat-num">PAdES</div><div class="stat-label">E-signature certifiée eIDAS</div></div>
-  </div>
+  </div></div>
 
   <!-- FEATURES -->
-  <div class="section">
+  <div class="section"><div class="inner">
     <div class="section-tag">Fonctionnalités clés</div>
     <div class="section-title">Un seul outil. Toute l'entreprise.</div>
     <p class="section-sub">Fini l'empilement de SaaS. Capture, gestion, signature, facturation, communication — centralisés et connectés.</p>
@@ -427,10 +444,10 @@
         <p>Isolation Row-Level Security (RLS) par tenant. Tokens chiffrés (Vault). TLS partout. Export données 1 clic. SOC 2 en cours.</p>
       </div>
     </div>
-  </div>
+  </div></div>
 
   <!-- PIPELINE -->
-  <div class="section section-alt">
+  <div class="section section-alt"><div class="inner">
     <div class="section-tag">Pipeline CRM</div>
     <div class="section-title">Vue kanban de toute la firme en temps réel</div>
     <p class="section-sub">Chaque dossier à sa place. Chaque action loggée avec timestamp et auteur.</p>
@@ -458,10 +475,10 @@
         <div class="pipe-card"><div class="pipe-card-name"><span class="pipe-dot dot-green"></span>Fatima O.</div><div class="pipe-card-sub">Dossier EE-00089</div></div>
       </div>
     </div>
-  </div>
+  </div></div>
 
   <!-- TWO COL -->
-  <div class="section">
+  <div class="section"><div class="inner">
     <div class="two-col">
       <div>
         <div class="section-tag">Gestion contacts &amp; dossiers</div>
@@ -504,10 +521,10 @@
         </div>
       </div>
     </div>
-  </div>
+  </div></div>
 
   <!-- INTEGRATIONS -->
-  <div class="section section-alt">
+  <div class="section section-alt"><div class="inner">
     <div class="section-tag">Intégrations</div>
     <div class="section-title">Connecté à votre écosystème</div>
     <p class="section-sub">Toutes les intégrations fonctionnent par OAuth par tenant — chaque client garde ses propres credentials.</p>
@@ -525,10 +542,10 @@
       <div class="integ-pill"><i class="ti ti-brand-xero"></i> Xero <span class="integ-status soon">Roadmap</span></div>
       <div class="integ-pill"><i class="ti ti-device-mobile"></i> App iOS / Android <span class="integ-status soon">Roadmap</span></div>
     </div>
-  </div>
+  </div></div>
 
   <!-- PRICING -->
-  <div class="section">
+  <div class="section"><div class="inner">
     <div class="section-tag">Tarifs</div>
     <div class="section-title">Simple, transparent, par espace de travail</div>
     <p class="section-sub">Facturation annuelle. Essai 7 jours sans carte bancaire. Migration depuis votre CRM actuel disponible.</p>
@@ -570,10 +587,10 @@
         <div class="price-feat"><i class="ti ti-check"></i> Customer success dédié</div>
       </div>
     </div>
-  </div>
+  </div></div>
 
   <!-- CTA FOOTER -->
-  <div class="cta-footer">
+  <div class="cta-footer"><div class="inner">
     <h2>Prêt à centraliser votre activité ?</h2>
     <p>7 jours d'essai gratuit · Onboarding inclus · Données hébergées en Europe</p>
     <div class="cta-footer-btns">
@@ -588,10 +605,10 @@
         <i class="ti ti-shield-check"></i> Sécurité &amp; RGPD
       </a>
     </div>
-  </div>
+  </div></div>
 
   <!-- FOOTER BAR -->
-  <div class="footer-bar">
+  <div class="footer-bar"><div class="inner" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%;">
     <span class="footer-bar-brand">effydata</span>
     <div class="footer-bar-links">
       <a href="https://www.effydata.com">Accueil</a>
@@ -599,7 +616,7 @@
       <a href="https://www.effydata.com/confidentialite.html">Confidentialité</a>
       <a href="https://www.effydata.com/mentions_legales.html">Mentions légales</a>
     </div>
-  </div>
+  </div></div>
 
 </div>
 </body>
